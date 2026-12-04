@@ -133,9 +133,13 @@ scripts/test.sh
 | Check | What it proves |
 | --- | --- |
 | `node scripts/check-port.mjs` | Every upstream file is ported, copied byte-for-byte or dropped with a reason. No file is unaccounted for. No Cursor-only name is left. Frontmatter holds only fields Claude Code reads. Every relative link and every `/ramenstack:<name>` resolves. |
+| shell syntax and ShellCheck | Every shell script parses, and ShellCheck finds nothing at warning level or above. |
 | `claude plugin validate .` | Claude Code accepts the plugin and the marketplace manifest, and exposes 63 skills and 2 agents under the `ramenstack:` namespace. |
+| PR watcher types | The watcher's TypeScript compiles under `tsc --strict`. |
 | statechart suite | 491 tests on Node. 88 of them need the TLA+ tools or Lean and skip without them. |
 | PR watcher suite | 54 tests, under Bun's test runner when Bun is installed, otherwise under Vitest standing in for it. |
+
+The first four rows are the lint checks, which `scripts/test.sh --lint` runs alone, and `--suites` runs the last two. GitHub Actions runs both on every pull request and every push to `main`, the suites once on Node and once on Bun. In CI a missing tool fails the run instead of skipping its check.
 
 `upstream/lint.json` holds the vocabulary rules and their few exceptions.
 
