@@ -2,19 +2,22 @@ name: CI
 
 on:
   pull_request:
-  # No `push: branches: [main]`: the pull request already tested the tree that merges, and
-  # the merge script requires it green and up to date with main.
-  workflow_dispatch: # run it on main by hand when something needs a second look
+  # The repository is public, so Actions minutes are free. A run on main gives the README badge
+  # its status and catches anything that reached main without a pull request.
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  lint:
+    name: Lint
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -22,16 +25,35 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - name: Port check and script suites on Node
-        run: scripts/test.sh
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Install the plugin validator
+        env:
+          DISABLE_AUTOUPDATER: 1
+        run: |
+          npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.333
+          claude --version
+          shellcheck --version | head -2
+      - name: Port check, shell scripts, plugin validator and types
+        env:
+          DISABLE_AUTOUPDATER: 1
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
+        run: scripts/test.sh --lint
+
+  test:
+    name: Tests on ${{ matrix.runtime }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [Node, Bun]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - if: matrix.runtime == 'Bun'
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
-      - name: PR watcher on Bun
-        working-directory: skills/ramen-mode/scripts
-        run: |
-          rm -rf node_modules
-          ./watch-pr/watch-pr --help > /dev/null
-          bun install --frozen-lockfile
-          bun test watch-pr
-          bun run typecheck
+      - name: Statechart and PR watcher suites
+        run: scripts/test.sh --suites

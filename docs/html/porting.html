@@ -560,11 +560,14 @@ html { -webkit-text-size-adjust: 100%; }
 <thead><tr><th>Check</th><th>What it proves</th></tr></thead>
 <tbody>
 <tr><td><code>node scripts/check-port.mjs</code></td><td>Every upstream file is ported, copied byte-for-byte or dropped with a reason. No file is unaccounted for. No Cursor-only name is left. Frontmatter holds only fields Claude Code reads. Every relative link and every <code>/ramenstack:&lt;name&gt;</code> resolves.</td></tr>
+<tr><td>shell syntax and ShellCheck</td><td>Every shell script parses, and ShellCheck finds nothing at warning level or above.</td></tr>
 <tr><td><code>claude plugin validate .</code></td><td>Claude Code accepts the plugin and the marketplace manifest, and exposes 63 skills and 2 agents under the <code>ramenstack:</code> namespace.</td></tr>
+<tr><td>PR watcher types</td><td>The watcher's TypeScript compiles under <code>tsc --strict</code>.</td></tr>
 <tr><td>statechart suite</td><td>491 tests on Node. 88 of them need the TLA+ tools or Lean and skip without them.</td></tr>
 <tr><td>PR watcher suite</td><td>54 tests, under Bun's test runner when Bun is installed, otherwise under Vitest standing in for it.</td></tr>
 </tbody>
 </table></div>
+<p>The first four rows are the lint checks, which <code>scripts/test.sh --lint</code> runs alone, and <code>--suites</code> runs the last two. GitHub Actions runs both on every pull request and every push to <code>main</code>, the suites once on Node and once on Bun. In CI a missing tool fails the run instead of skipping its check.</p>
 <p><code>upstream/lint.json</code> holds the vocabulary rules and their few exceptions.</p>
 <h2 id="syncing-with-a-newer-pstack">Syncing with a newer pstack<a class="anchor" href="#syncing-with-a-newer-pstack" aria-label="Link to this section">#</a></h2>
 <ol>

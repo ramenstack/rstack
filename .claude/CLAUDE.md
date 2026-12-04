@@ -2,7 +2,7 @@
 
 A Claude Code plugin: a native port of pstack. The repository root is both the plugin and its marketplace. `docs/PORTING.md` is the reference for every mapping and every deliberate difference from upstream.
 
-- Run `scripts/test.sh` before every commit. `scripts/test.sh --quick` runs the port check and the plugin validator only.
+- Run `scripts/test.sh` before every commit. `scripts/test.sh --lint` runs the lint checks only, `--suites` the test suites only. CI runs the same script.
 - A change to a mapping goes into `docs/PORTING.md` in the same commit.
 - A file that `upstream/port-map.json` marks `verbatim` is a byte-for-byte upstream copy. Do not edit it. If it must diverge, change its rule to `ported` first.
 - Skill bodies use paths relative to the skill's folder. Only `agents/*.md` may use `${CLAUDE_PLUGIN_ROOT}`.

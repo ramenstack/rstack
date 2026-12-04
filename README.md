@@ -1,5 +1,7 @@
 # Ramenstack
 
+[![CI](https://github.com/ramenstack/rstack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ramenstack/rstack/actions/workflows/ci.yml)
+
 If you want to go fast, go deep first. Ramenstack is a Claude Code plugin of rigorous agent workflows: one mode skill, twenty-two playbooks, twenty-four engineering principles, and the review, verification and writing skills they call. It helps you write less, but higher quality code, so that you can run agents in parallel and trust what they hand back.
 
 Ramenstack is a port of [pstack](https://github.com/cursor/plugins/tree/main/pstack), the Cursor plugin by Lauren Tan (poteto), who built these skills for daily engineering work. pstack's own Claude Code build keeps Cursor's vocabulary and has the agent translate it at run time. Ramenstack rewrites every file to be native to Claude Code instead: its tools, subagents, models, paths and scheduling. [How the port works](./docs/PORTING.md) lists every mapping and every deliberate difference.
@@ -284,7 +286,7 @@ Models are configurable too. Type [`/ramenstack:setup-ramenstack`](./skills/setu
 scripts/test.sh
 ```
 
-That runs the port check, Claude Code's plugin validator, and the test suites of the bundled scripts. `node scripts/check-port.mjs` alone proves that every upstream file is ported, copied byte-for-byte or deliberately dropped, and that no Cursor-only name is left. [How the port works](./docs/PORTING.md) covers syncing with a newer pstack.
+That runs the lint checks and then the test suites. `scripts/test.sh --lint` runs only the lint checks: the port check, shell syntax and ShellCheck, Claude Code's plugin validator, and the PR watcher's types. `scripts/test.sh --suites` runs only the test suites of the bundled scripts. GitHub Actions runs the same script on every pull request and every push to `main`, as three checks: **Lint**, **Tests on Node** and **Tests on Bun**. A tool missing on your machine is skipped there, but in CI it fails the run, so GitHub never skips a check. `node scripts/check-port.mjs` alone proves that every upstream file is ported, copied byte-for-byte or deliberately dropped, and that no Cursor-only name is left. [How the port works](./docs/PORTING.md) covers syncing with a newer pstack.
 
 ## Credits and license
 
