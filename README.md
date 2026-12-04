@@ -13,7 +13,7 @@ Ramenstack is a port of [pstack](https://github.com/cursor/plugins/tree/main/pst
 
 On Claude Code 2.1.275 or later, one line does both: `/plugin install ramenstack --marketplace ramenstack/rstack`.
 
-Claude Code leaves auto-update off for third-party marketplaces, so Ramenstack stays on the commit you installed. To turn it on, run `/plugin`, open the **Marketplaces** tab, select `ramenstack`, and choose **Enable auto-update**. To update once by hand, run `claude plugin update ramenstack@ramenstack`.
+Auto-update is off by default for this marketplace, so Ramenstack stays on the commit you installed. To turn it on, run `/plugin`, open the **Marketplaces** tab, select `ramenstack`, and choose **Enable auto-update**. To update once by hand, run `claude plugin update ramenstack@ramenstack`.
 
 Claude Code prefixes plugin commands and agents, so the mode skill is `/ramenstack:ramen-mode` and its delegate is `ramenstack:ramen-agent`. The short form, such as `/ramen-mode`, also works while no other command has that name.
 
@@ -264,7 +264,7 @@ Twenty-four short skills, one principle each. `ramen-mode` indexes them inline a
 ## Not in Ramenstack
 
 - `/loop`, `/goal` and `/schedule` are Claude Code built-ins. Inside `ramen-mode`, PR-status requests go to the [Babysit playbook](./skills/ramen-mode/playbooks/babysit.md).
-- The Authoring a skill playbook uses the `skill-creator` skill when your session has it. It is an optional plugin from Anthropic's marketplace.
+- The Authoring a skill playbook uses the `skill-creator` skill when your session has it.
 
 ## Why are there no planning skills?
 
