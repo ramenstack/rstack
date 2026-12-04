@@ -434,7 +434,7 @@ html { -webkit-text-size-adjust: 100%; }
 <div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">text</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code class="language-text">/plugin marketplace add ramenstack/rstack
 /plugin install ramenstack@ramenstack</code></pre></div>
 <p>On Claude Code 2.1.275 or later, one line does both: <code>/plugin install ramenstack --marketplace ramenstack/rstack</code>.</p>
-<p>Claude Code leaves auto-update off for third-party marketplaces, so Ramenstack stays on the commit you installed. To turn it on, run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, select <code>ramenstack</code>, and choose <strong>Enable auto-update</strong>. To update once by hand, run <code>claude plugin update ramenstack@ramenstack</code>.</p>
+<p>Auto-update is off by default for this marketplace, so Ramenstack stays on the commit you installed. To turn it on, run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, select <code>ramenstack</code>, and choose <strong>Enable auto-update</strong>. To update once by hand, run <code>claude plugin update ramenstack@ramenstack</code>.</p>
 <p>Claude Code prefixes plugin commands and agents, so the mode skill is <code>/ramenstack:ramen-mode</code> and its delegate is <code>ramenstack:ramen-agent</code>. The short form, such as <code>/ramen-mode</code>, also works while no other command has that name.</p>
 <p>Ramenstack was ported and tested on Claude Code 2.1.333. The pull-request playbooks use the GitHub CLI (<code>gh</code>). The bundled scripts run on Node 22.18 or later (not 23.0 to 23.5) or on Bun 1.1.5 or later. <code>/ramenstack:statechart</code> also needs Java with the TLA+ tools for TLA+ models, and Lean 4 for proofs.</p>
 <h2 id="get-started">Get started<a class="anchor" href="#get-started" aria-label="Link to this section">#</a></h2>
@@ -637,7 +637,7 @@ help:              /ramenstack:ramen-help which skill should i use to review thi
 <h2 id="not-in-ramenstack">Not in Ramenstack<a class="anchor" href="#not-in-ramenstack" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>/loop</code>, <code>/goal</code> and <code>/schedule</code> are Claude Code built-ins. Inside <code>ramen-mode</code>, PR-status requests go to the <a href="../../skills/ramen-mode/playbooks/babysit.md">Babysit playbook</a>.</li>
-<li>The Authoring a skill playbook uses the <code>skill-creator</code> skill when your session has it. It is an optional plugin from Anthropic's marketplace.</li>
+<li>The Authoring a skill playbook uses the <code>skill-creator</code> skill when your session has it.</li>
 </ul>
 <h2 id="why-are-there-no-planning-skills">Why are there no planning skills?<a class="anchor" href="#why-are-there-no-planning-skills" aria-label="Link to this section">#</a></h2>
 <p>Claude Code already has a plan mode, and it works alongside Ramenstack. Ramenstack keeps pstack's position that the best spec is code. If you do want a plan, <a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> covers it, but it's not a default.</p>
