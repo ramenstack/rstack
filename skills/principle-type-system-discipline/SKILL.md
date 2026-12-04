@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Type System Discipline
 
+A skill named here lives at `../<name>/SKILL.md` from this skill's folder, and a principle at `../principle-<name>/SKILL.md`. To run one, read that file in full and follow it. The `Skill` tool refuses them.
+
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 
 - **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.

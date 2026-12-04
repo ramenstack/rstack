@@ -69,9 +69,28 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
-slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+# Claude Code keeps a folder of transcripts per working directory:
+# ~/.claude/projects/<slug>, the directory's path with every character that is
+# not a letter or a digit turned into "-". A session started in the main
+# worktree writes to the main worktree's folder, subagents included. A session
+# started inside a worktree writes to that worktree's own folder.
+# A slug longer than 200 characters is cut there and gets a hash appended, so
+# that folder is found by its first 200 characters.
+projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
+project_dir() {
+	local slug
+	slug=$(printf '%s' "$1" | sed 's#[^A-Za-z0-9]#-#g')
+	if [ ${#slug} -le 200 ]; then printf '%s\n' "$projects/$slug"
+	else ls -d "$projects/${slug:0:200}"* 2>/dev/null | head -1; fi
+}
+transcripts=$(project_dir "$main_wt")
+# ripgrep when it is installed, grep otherwise. Inside Claude Code `rg` is often
+# a shell function, which a script cannot call.
+if command -v rg >/dev/null 2>&1; then
+	search() { rg -l -F -e "$1/" -e "$1\"" "${@:2}"; }
+else
+	search() { grep -rlF -e "$1/" -e "$1\"" "${@:2}"; }
+fi
 now=$(date +%s)
 
 echo "# base: $base"
@@ -111,8 +130,12 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# Most recent chat whose transcript operated in this worktree. Match path
 	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
 	last="-"; last_ts=0
-	if [ -d "$transcripts" ]; then
-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
+	dirs=()
+	[ -n "$transcripts" ] && [ -d "$transcripts" ] && dirs+=("$transcripts")
+	own=$(project_dir "$wt")
+	[ -n "$own" ] && [ -d "$own" ] && dirs+=("$own")
+	if [ ${#dirs[@]} -gt 0 ]; then
+		f=$(search "$wt" "${dirs[@]}" 2>/dev/null \
 			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi

@@ -1,0 +1,21 @@
+{
+  "name": "ramenstack",
+  "displayName": "Ramenstack",
+  "description": "If you want to go fast, go deep first. Ramenstack helps you write less, but higher quality code: rigorous agent workflows for Claude Code that you can parallelize with confidence. A port of pstack.",
+  "author": {
+    "name": "ramenstack",
+    "url": "https://github.com/ramenstack"
+  },
+  "homepage": "https://github.com/ramenstack/rstack",
+  "repository": "https://github.com/ramenstack/rstack",
+  "license": "MIT",
+  "keywords": [
+    "ramenstack",
+    "ramen-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ramenstack",
+  "description": "Ramenstack, a Claude Code port of the pstack agent workflows.",
+  "owner": {
+    "name": "ramenstack",
+    "url": "https://github.com/ramenstack"
+  },
+  "plugins": [
+    {
+      "name": "ramenstack",
+      "source": "./",
+      "description": "If you want to go fast, go deep first. Rigorous agent workflows for Claude Code that you can parallelize with confidence. A port of pstack.",
+      "category": "developer-tools",
+      "tags": [
+        "workflow",
+        "principles",
+        "review",
+        "planning"
+      ]
+    }
+  ]
+}

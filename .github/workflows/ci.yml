@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  # No `push: branches: [main]`: the pull request already tested the tree that merges, and
+  # the merge script requires it green and up to date with main.
+  workflow_dispatch: # run it on main by hand when something needs a second look
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Port check and script suites on Node
+        run: scripts/test.sh
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - name: PR watcher on Bun
+        working-directory: skills/ramen-mode/scripts
+        run: |
+          rm -rf node_modules
+          ./watch-pr/watch-pr --help > /dev/null
+          bun install --frozen-lockfile
+          bun test watch-pr
+          bun run typecheck

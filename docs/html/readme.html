@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="docs-html">
+<title>Ramenstack — Ramenstack docs</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* Almanac docs.css — generated 2026-11-18 from the Almanac design system (tokens.json + components/bundle.css).
+   Themes: Paper (default), Night (dark: follows the OS, or set data-theme="dark"), Concrete (data-theme="concrete").
+   Use: <link rel="stylesheet" href="docs.css"> then wrap rendered Markdown in <article class="al-doc">. */
+
+:root {
+  color-scheme: light;
+  --canvas: #F2ECDC;
+  --surface-1: #F8F4EA;
+  --surface-2: #E9E2CF;
+  --tint: #F6DED3;
+  --inverse: #141614;
+  --on-inverse: #F2ECDC;
+  --line: #D8D0BC;
+  --line-strong: #141614;
+  --text: #141614;
+  --text-2: #4A4A43;
+  --text-3: #625F55;
+  --accent-300: #F58A70;
+  --accent-400: #F2603F;
+  --accent-500: #E8401C;
+  --accent-600: #C6330F;
+  --accent-700: #A12A0C;
+  --accent-text: var(--accent-700);
+  --accent-fill: #C6330F;
+  --on-accent: #FFFFFF;
+  --success: #3F6B35;
+  --warning: #7A5000;
+  --shadow-contact: 0 18px 24px -12px rgba(20, 22, 20, 0.22);
+  --shadow-pop: 0 8px 24px rgba(20, 22, 20, 0.12);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-0: 0;
+  --radius-round: 9999px;
+  --stroke-hairline: 1px;
+  --stroke-rule: 4px;
+  --stroke-bar: 8px;
+  --stroke-mast: 12px;
+  --opacity-band: 0.85;
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-text: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="concrete"]) {
+    --canvas: #121412;
+    --surface-1: #1A1C19;
+    --surface-2: #232521;
+    --tint: #2A1B16;
+    --inverse: #F2ECDC;
+    --on-inverse: #141614;
+    --line: #2E302C;
+    --line-strong: #ECE6D6;
+    --text: #ECE6D6;
+    --text-2: #B8B2A3;
+    --text-3: #9C9789;
+    --accent-text: var(--accent-400);
+    --success: #8DBF7E;
+    --warning: #E2A93B;
+    --shadow-contact: 0 18px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"]):not([data-theme="concrete"]) .al-band { mix-blend-mode: screen; opacity: 0.7; }
+}
+
+:root[data-theme="dark"] {
+  --canvas: #121412;
+  --surface-1: #1A1C19;
+  --surface-2: #232521;
+  --tint: #2A1B16;
+  --inverse: #F2ECDC;
+  --on-inverse: #141614;
+  --line: #2E302C;
+  --line-strong: #ECE6D6;
+  --text: #ECE6D6;
+  --text-2: #B8B2A3;
+  --text-3: #9C9789;
+  --accent-text: var(--accent-400);
+  --success: #8DBF7E;
+  --warning: #E2A93B;
+  --shadow-contact: 0 18px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .al-band { mix-blend-mode: screen; opacity: 0.7; }
+
+:root[data-theme="concrete"] {
+  --canvas: #E5E5E3;
+  --surface-1: #F2F2F0;
+  --surface-2: #E0E0DD;
+  --line: #C8C8C4;
+}
+
+/* Print: always Paper, 20mm margins. */
+@media print {
+  @page { margin: 20mm; }
+  :root, :root[data-theme] {
+    --canvas: #F2ECDC;
+    --surface-1: #F8F4EA;
+    --surface-2: #E9E2CF;
+    --tint: #F6DED3;
+    --inverse: #141614;
+    --on-inverse: #F2ECDC;
+    --line: #D8D0BC;
+    --line-strong: #141614;
+    --text: #141614;
+    --text-2: #4A4A43;
+    --text-3: #625F55;
+    --accent-300: #F58A70;
+    --accent-400: #F2603F;
+    --accent-500: #E8401C;
+    --accent-600: #C6330F;
+    --accent-700: #A12A0C;
+    --accent-text: var(--accent-700);
+    --accent-fill: #C6330F;
+    --on-accent: #FFFFFF;
+    --success: #3F6B35;
+    --warning: #7A5000;
+    color-scheme: light;
+  }
+  .al-running { writing-mode: horizontal-tb; }
+  .al-code__copy, .al-search { display: none; }
+}
+
+/* Almanac — component styles. Load after tokens.css. Every value comes from a token. */
+
+body { margin: 0; background: var(--canvas); color: var(--text); font-family: var(--font-text); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--line-strong); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Doc scope: plain Markdown HTML ---------- */
+.al-doc { max-width: 720px; color: var(--text); font-family: var(--font-text); font-size: 17px; line-height: 1.6; }
+.al-doc > * + * { margin-top: var(--space-5); }
+.al-doc h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+.al-doc h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; margin-top: var(--space-7); padding-top: var(--space-4); border-top: var(--stroke-bar) solid var(--line-strong); text-wrap: balance; }
+.al-doc h3 { font-size: 20px; line-height: 1.35; font-weight: 600; margin-top: var(--space-6); }
+.al-doc p, .al-doc li { max-width: 68ch; }
+.al-doc a { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-thickness 120ms cubic-bezier(.2,.7,.2,1); }
+.al-doc a:hover { text-decoration-thickness: 2px; }
+.al-doc ul, .al-doc ol { padding-left: 1.25em; }
+.al-doc ul { list-style: square; }
+.al-doc ul li::marker { color: var(--accent-500); }
+.al-doc code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surface-2); padding: 1px 5px; }
+.al-doc pre { background: var(--surface-1); padding: var(--space-4); overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; border-top: var(--stroke-hairline) solid var(--line); }
+.al-doc pre code { background: none; padding: 0; font-size: inherit; }
+.al-doc blockquote { margin-left: 0; padding-left: var(--space-5); color: var(--text-2); font-style: italic; border-left: var(--stroke-hairline) solid var(--line-strong); }
+.al-doc hr { border: 0; height: var(--stroke-bar); width: 96px; background: var(--line-strong); margin: var(--space-7) 0; }
+.al-doc img { max-width: 100%; }
+.al-doc table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.al-doc th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--surface-2); padding: var(--space-3) var(--space-4); }
+.al-doc td { padding: var(--space-3) var(--space-4); border-bottom: var(--stroke-hairline) solid var(--line); vertical-align: top; }
+
+/* ---------- Shared bits ---------- */
+.al-eyebrow { font-family: var(--font-text); font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.al-meta-line { font-size: 12px; line-height: 1.4; color: var(--text-3); }
+.al-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- Numeral masthead ---------- */
+.al-mast { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5); align-items: start; font-variant-numeric: tabular-nums; }
+.al-mast__side { display: flex; align-items: flex-start; gap: var(--space-2); }
+.al-mast__side--right { flex-direction: row-reverse; text-align: right; }
+.al-mast__num { font-family: var(--font-display); font-weight: 800; font-size: 128px; line-height: 0.85; letter-spacing: -0.05em; color: var(--text); }
+.al-mast__word { font-size: 20px; line-height: 1; color: var(--text-2); padding-top: 6px; }
+.al-mast__mid { display: flex; flex-direction: column; gap: var(--space-3); padding-top: 52px; }
+.al-mast__bar { height: var(--stroke-mast); background: var(--line-strong); }
+.al-mast__metas { display: flex; justify-content: space-between; gap: var(--space-5); }
+
+/* ---------- Meta stack ---------- */
+.al-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; }
+.al-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.al-meta dt { font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.al-meta dd { margin: 0; font-size: 12px; line-height: 1.4; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* ---------- Doc ID tag ---------- */
+.al-docid { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; }
+.al-docid:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---------- Ink bar ---------- */
+.al-bar { display: block; height: var(--stroke-bar); background: var(--line-strong); border: 0; margin: 0; }
+.al-bar--short { width: 96px; }
+.al-bar--medium { width: 240px; }
+.al-bar--long { width: 400px; max-width: 100%; }
+.al-bar--mast { height: var(--stroke-mast); }
+
+/* ---------- The Disc ---------- */
+.al-disc { display: block; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--accent-500); }
+
+/* ---------- Highlight band ---------- */
+.al-band { position: absolute; background: var(--accent-500); opacity: var(--opacity-band); mix-blend-mode: multiply; pointer-events: none; }
+
+/* ---------- Inverse badge ---------- */
+.al-badge { display: inline-flex; align-items: baseline; gap: var(--space-2); background: var(--inverse); color: var(--on-inverse); font-family: var(--font-mono); font-size: 12px; line-height: 1; font-weight: 500; letter-spacing: 0.04em; padding: 6px 8px; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.al-badge b { font-family: var(--font-text); font-weight: 700; }
+.al-badge--outline { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* ---------- Running title ---------- */
+.al-running { writing-mode: vertical-rl; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+@media (max-width: 1023px) { .al-running--auto { display: none; } }
+
+/* ---------- End mark ---------- */
+.al-end { display: flex; align-items: flex-end; gap: var(--space-4); }
+.al-end__block { width: 48px; height: 32px; background: var(--accent-500); }
+.al-end__bar { width: 96px; height: var(--stroke-bar); background: var(--line-strong); }
+.al-end__note { font-size: 12px; color: var(--text-3); font-family: var(--font-mono); }
+
+/* ---------- Callout ---------- */
+.al-callout { background: var(--surface-2); border-top: var(--stroke-rule) solid var(--line-strong); padding: var(--space-4); font-size: 15px; line-height: 1.55; color: var(--text); max-width: 68ch; }
+.al-callout__label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-1); }
+.al-callout p { margin: 0; }
+.al-callout--important { background: var(--tint); border-top-color: var(--accent-500); }
+.al-callout--important .al-callout__label { color: var(--accent-text); }
+.al-callout--warning .al-callout__label { color: var(--warning); }
+.al-callout--success .al-callout__label { color: var(--success); }
+
+/* ---------- Code block ---------- */
+.al-code { margin: 0; background: var(--surface-1); border-top: var(--stroke-hairline) solid var(--line); }
+.al-code__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: var(--stroke-hairline) solid var(--line); }
+.al-code__head .al-eyebrow { color: var(--text-3); }
+.al-code pre { margin: 0; padding: var(--space-4); overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--text); }
+.al-code__copy { font: inherit; font-family: var(--font-text); font-size: 12px; font-weight: 600; color: var(--text); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Data table ---------- */
+.al-table-wrap { overflow-x: auto; }
+.al-table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--text); }
+.al-table th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--surface-2); padding: var(--space-3) var(--space-4); }
+.al-table td { padding: var(--space-3) var(--space-4); border-bottom: var(--stroke-hairline) solid var(--line); }
+.al-table .num { text-align: right; font-family: var(--font-mono); font-size: 14px; }
+
+/* ---------- Checklist ---------- */
+.al-check { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); font-size: 15px; }
+.al-check li { display: grid; grid-template-columns: 16px 1fr; gap: var(--space-3); align-items: start; }
+.al-check__box { width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid var(--line-strong); margin-top: 3px; display: grid; place-items: center; }
+.al-check__box svg { width: 12px; height: 12px; stroke: var(--on-inverse); stroke-width: 2; fill: none; }
+.al-check li.done .al-check__box { background: var(--inverse); border-color: var(--inverse); }
+.al-check li.done span:last-child { color: var(--text-3); text-decoration: line-through; }
+
+/* ---------- Figure ---------- */
+.al-figure { margin: 0; display: grid; gap: var(--space-2); }
+.al-figure__frame { position: relative; border: var(--stroke-hairline) solid var(--line); background: var(--surface-1); overflow: hidden; }
+.al-figure__frame--cutout { border: 0; background: none; }
+.al-figure figcaption { font-size: 12px; line-height: 1.4; color: var(--text-3); }
+.al-figure figcaption b { font-family: var(--font-mono); font-weight: 500; color: var(--text); }
+
+/* ---------- Changelog entry ---------- */
+.al-change { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-5); padding-top: var(--space-4); border-top: var(--stroke-hairline) solid var(--line); }
+.al-change__date { font-family: var(--font-mono); font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.al-change__body { display: grid; gap: var(--space-2); font-size: 15px; }
+.al-change__body ul { margin: 0; padding-left: 1.1em; list-style: square; }
+.al-change__body li::marker { color: var(--accent-500); }
+.al-change__breaking { color: var(--accent-text); font-weight: 600; }
+@media (max-width: 560px) { .al-change { grid-template-columns: 1fr; } }
+
+/* ---------- Sidebar TOC ---------- */
+.al-toc { display: grid; gap: var(--space-5); font-size: 15px; }
+.al-toc__group { display: grid; gap: var(--space-2); }
+.al-toc__group .al-eyebrow { color: var(--text-3); }
+.al-toc a { color: var(--text-2); text-decoration: none; display: flex; align-items: center; gap: var(--space-2); }
+.al-toc a::before { content: ""; width: 8px; height: 8px; flex: none; }
+.al-toc a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.al-toc a[aria-current="page"] { color: var(--accent-text); font-weight: 600; }
+.al-toc a[aria-current="page"]::before { background: var(--accent-500); }
+
+/* ---------- Button ---------- */
+.al-btn { font-family: var(--font-text); font-size: 15px; font-weight: 600; height: 40px; padding: 0 var(--space-5); border-radius: var(--radius-0); border: 2px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); transition: background 120ms cubic-bezier(.2,.7,.2,1), color 120ms cubic-bezier(.2,.7,.2,1); }
+.al-btn:hover { background: var(--inverse); color: var(--on-inverse); }
+.al-btn--primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.al-btn--primary:hover { background: var(--accent-700); border-color: var(--accent-700); color: var(--on-accent); }
+.al-btn--ghost { border-color: transparent; padding: 0 var(--space-1); text-decoration: underline; text-underline-offset: 4px; }
+.al-btn--ghost:hover { background: transparent; color: var(--text); text-decoration-thickness: 2px; }
+.al-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Search ---------- */
+.al-search { display: flex; align-items: center; gap: var(--space-3); border-bottom: var(--stroke-hairline) solid var(--line-strong); padding: var(--space-2) 0; max-width: 420px; }
+.al-search input { flex: 1; min-width: 0; border: 0; background: transparent; font-family: var(--font-mono); font-size: 14px; color: var(--text); padding: 4px 0; }
+.al-search input::placeholder { color: var(--text-3); }
+.al-search input:focus-visible { outline: none; }
+.al-search:focus-within { box-shadow: 0 2px 0 0 var(--line-strong); }
+
+/* ---------- Preview helpers ---------- */
+.al-pv { padding: var(--space-5); box-sizing: border-box; }
+.al-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.al-stack { display: grid; gap: var(--space-4); }
+/* docs-html — site layer on Almanac (almanac.css, a verbatim copy of the design system's docs.css).
+   Page layout, the index, and Almanac looks for the Markdown converter's classes.
+   Every value is an Almanac token; no colours, radii or shadows of its own. */
+
+html { -webkit-text-size-adjust: 100%; }
+.dh-skip { position: absolute; left: -9999px; }
+.dh-skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--canvas); color: var(--text);
+  padding: var(--space-2) var(--space-3); }
+
+/* ---------- Page frame: top line, left rail, reading column, outline ---------- */
+.dh-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5);
+  max-width: 1328px; margin: 0 auto; padding: var(--space-5) var(--space-8) 0; }
+.dh-brand { color: var(--text); text-decoration: none; }
+.dh-brand:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.dh-layout { display: grid; grid-template-columns: 200px minmax(0, 720px); gap: var(--space-7);
+  max-width: 1328px; margin: 0 auto; padding: var(--space-7) var(--space-8) var(--space-9); }
+.dh-layout.with-outline { grid-template-columns: 200px minmax(0, 720px) 184px; }
+.dh-rail, .dh-outline { position: sticky; top: var(--space-5); align-self: start;
+  max-height: calc(100vh - var(--space-7)); overflow: auto; }
+.dh-rail .al-toc { font-size: 14px; line-height: 1.4; }
+.dh-outline .al-toc { font-size: 13px; line-height: 1.4; }
+.dh-outline .al-toc a.toc-3 { padding-left: var(--space-4); }
+.dh-main { min-width: 0; }
+.dh-footer { margin-top: var(--space-9); }
+
+/* ---------- Under the H1: inverse badge + meta stack ---------- */
+.al-doc .dh-docmeta { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.al-doc .dh-docmeta .al-meta dd code { font-size: 12px; padding: 0 4px; }
+
+/* ---------- Markdown converter output, in Almanac ---------- */
+.al-doc .anchor { margin-left: var(--space-2); color: var(--text-3); font-weight: 400; text-decoration: none; opacity: 0; }
+.al-doc :is(h1, h2, h3, h4):hover .anchor, .al-doc .anchor:focus-visible { opacity: 1; }
+.al-doc :is(h1, h2, h3, h4) { scroll-margin-top: var(--space-5); }
+.al-doc h4 { font-size: 17px; line-height: 1.4; font-weight: 600; margin-top: var(--space-5); }
+.al-doc li + li { margin-top: var(--space-1); }
+.al-doc li > :is(ul, ol) { margin-top: var(--space-1); }
+.al-doc :not(pre) > code, .al-doc a { overflow-wrap: anywhere; }
+
+/* Code block → al-code (head and copy button are added by the templates) */
+.al-doc .code { background: var(--surface-1); border-top: var(--stroke-hairline) solid var(--line); }
+.al-doc .code pre { margin: 0; border-top: 0; background: none; }
+.al-code__copy[hidden] { display: none; }
+
+/* Tables → al-table look; the wrapper scrolls on narrow screens */
+.al-doc .table { overflow-x: auto; }
+.al-doc tbody tr:hover td { background: var(--surface-2); }
+.al-doc td.num, .al-doc th.num { text-align: right; font-family: var(--font-mono); font-size: 14px; }
+
+/* Task lists → Almanac checklist: square box, ink when done, "~" for manual steps */
+.al-doc ul.tasks { list-style: none; padding-left: 0; }
+.al-doc li.task { position: relative; padding-left: 28px; }
+.al-doc li.task::marker { content: none; }
+.al-doc li.task > .checkbox { position: absolute; left: 0; top: 5px; width: 16px; height: 16px; box-sizing: border-box;
+  border: 1.5px solid var(--line-strong); display: grid; place-items: center;
+  font: 700 11px/1 var(--font-mono); color: var(--on-inverse); }
+.al-doc li.task-done > .checkbox { background: var(--inverse); border-color: var(--inverse); }
+.al-doc li.task-done { color: var(--text-3); }
+.al-doc li.task-manual > .checkbox { color: var(--warning); border-color: var(--warning); }
+
+/* Blockquotes are notes in these docs → Note callout */
+.al-doc blockquote { margin-right: 0; padding: var(--space-4); background: var(--surface-2); color: var(--text);
+  border-left: 0; border-top: var(--stroke-rule) solid var(--line-strong); font-style: normal;
+  font-size: 15px; line-height: 1.55; }
+.al-doc blockquote > * { margin: 0; }
+.al-doc blockquote > * + * { margin-top: var(--space-3); }
+
+/* ---------- Index ---------- */
+.dh-index { max-width: 720px; }
+.dh-hero { display: grid; gap: var(--space-5); }
+.dh-hero .al-mast__metas { flex-wrap: wrap; }
+.al-doc .dh-lede { font-size: 20px; line-height: 1.5; color: var(--text-2); }
+.dh-meter { display: inline-block; width: 120px; height: var(--stroke-bar); background: var(--line); vertical-align: middle; }
+.dh-meter > span { display: block; height: 100%; background: var(--line-strong); }
+.al-doc .dh-list { list-style: none; padding: 0; margin-left: 0; }
+.al-doc .dh-list > li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-4); max-width: none;
+  padding: var(--space-4) 0; margin: 0; border-top: var(--stroke-hairline) solid var(--line); }
+.al-doc .dh-list > li::marker { content: none; }
+.dh-list__id { font-family: var(--font-mono); font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums;
+  padding-top: 2px; }
+.al-doc .dh-list a { font-weight: 600; }
+.al-doc .dh-list p { margin: var(--space-1) 0 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+/* One entrance per page: the index masthead (off with prefers-reduced-motion via almanac.css). */
+@keyframes dh-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes dh-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.dh-hero .al-mast__num { animation: dh-rise 360ms cubic-bezier(.2, .7, .2, 1) both; }
+.dh-hero .al-mast__bar { transform-origin: left; animation: dh-grow 360ms cubic-bezier(.2, .7, .2, 1) both; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1180px) {
+  .dh-layout.with-outline { grid-template-columns: 200px minmax(0, 720px); }
+  .dh-outline { display: none; }
+}
+@media (max-width: 860px) {
+  .dh-top { padding: var(--space-4) 20px 0; }
+  .dh-layout, .dh-layout.with-outline { display: block; padding: var(--space-6) 20px var(--space-7); }
+  .dh-rail { display: none; } /* the top line links back to the index, which lists every doc */
+  .al-doc h1 { font-size: 32px; }
+  .al-doc h2 { font-size: 24px; }
+  .dh-hero .al-mast { grid-template-columns: auto auto; justify-content: space-between; row-gap: var(--space-4); }
+  .dh-hero .al-mast__mid { grid-column: 1 / -1; order: 3; padding-top: 0; }
+  .dh-hero .al-mast__num { font-size: 72px; }
+  .dh-hero .al-mast__word { font-size: 15px; }
+  .al-doc .dh-list > li { grid-template-columns: 56px minmax(0, 1fr); }
+}
+
+@media print {
+  .dh-rail, .dh-outline, .dh-skip, .anchor { display: none !important; }
+  .dh-layout, .dh-layout.with-outline { display: block; padding: 0; }
+  .dh-top { padding: 0 0 var(--space-5); }
+  .al-doc .table { overflow: visible; }
+  .al-doc :is(h2, h3) { break-after: avoid; }
+  .al-doc :is(tr, .code) { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="dh-skip" href="#content">Skip to content</a>
+<header class="dh-top">
+<a class="dh-brand al-eyebrow" href="index.html">Ramenstack · Docs</a>
+<a class="al-docid" href="readme.html">RA-01</a>
+</header>
+<div class="dh-layout with-outline">
+<nav class="dh-rail" aria-label="Documents"><div class="al-toc"><div class="al-toc__group"><p class="al-eyebrow">Overview</p><a href="readme.html" aria-current="page">Ramenstack</a><a href="notice.html">Notices</a></div><div class="al-toc__group"><p class="al-eyebrow">Docs</p><a href="porting.html">How Ramenstack ports pstack to Claude Code</a></div><div class="al-toc__group"><p class="al-eyebrow">Guide</p><a href="guide-readme.html">The Ramenstack guide</a><a href="guide-01-setup.html">Set up Ramenstack</a><a href="guide-02-ramen-mode.html">Route work through /ramenstack:ramen-mode</a><a href="guide-03-understand.html">Understand the code before changing it</a><a href="guide-04-design.html">Design before you write code</a><a href="guide-05-build-and-clean.html">Build the change and clean the diff</a><a href="guide-06-verify-and-ship.html">Verify the result and open a PR</a><a href="guide-07-overnight.html">Run work while you sleep</a><a href="guide-08-principles.html">Steer with principle names</a><a href="guide-09-make-it-yours.html">Make it yours</a><a href="guide-10-recipes-and-pitfalls.html">Recipes and pitfalls</a></div></div></nav>
+<main id="content" class="dh-main">
+<article class="al-doc">
+<h1 id="ramenstack">Ramenstack<a class="anchor" href="#ramenstack" aria-label="Link to this section">#</a></h1>
+<div class="dh-docmeta"><p><span class="al-badge"><b>Overview</b> RA-01</span></p><dl class="al-meta"><div><dt>Doc ID</dt><dd>RA-01</dd></div><div><dt>Section</dt><dd>Overview</dd></div><div><dt>Source</dt><dd><code>README.md</code></dd></div></dl></div>
+<p>If you want to go fast, go deep first. Ramenstack is a Claude Code plugin of rigorous agent workflows: one mode skill, twenty-two playbooks, twenty-four engineering principles, and the review, verification and writing skills they call. It helps you write less, but higher quality code, so that you can run agents in parallel and trust what they hand back.</p>
+<p>Ramenstack is a port of <a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener noreferrer">pstack</a>, the Cursor plugin by Lauren Tan (poteto), who built these skills for daily engineering work. pstack's own Claude Code build keeps Cursor's vocabulary and has the agent translate it at run time. Ramenstack rewrites every file to be native to Claude Code instead: its tools, subagents, models, paths and scheduling. <a href="porting.html">How the port works</a> lists every mapping and every deliberate difference.</p>
+<h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">text</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code class="language-text">/plugin marketplace add ramenstack/rstack
+/plugin install ramenstack@ramenstack</code></pre></div>
+<p>On Claude Code 2.1.275 or later, one line does both: <code>/plugin install ramenstack --marketplace ramenstack/rstack</code>.</p>
+<p>Claude Code leaves auto-update off for third-party marketplaces, so Ramenstack stays on the commit you installed. To turn it on, run <code>/plugin</code>, open the <strong>Marketplaces</strong> tab, select <code>ramenstack</code>, and choose <strong>Enable auto-update</strong>. To update once by hand, run <code>claude plugin update ramenstack@ramenstack</code>.</p>
+<p>Claude Code prefixes plugin commands and agents, so the mode skill is <code>/ramenstack:ramen-mode</code> and its delegate is <code>ramenstack:ramen-agent</code>. The short form, such as <code>/ramen-mode</code>, also works while no other command has that name.</p>
+<p>Ramenstack was ported and tested on Claude Code 2.1.333. The pull-request playbooks use the GitHub CLI (<code>gh</code>). The bundled scripts run on Node 22.18 or later (not 23.0 to 23.5) or on Bun 1.1.5 or later. <code>/ramenstack:statechart</code> also needs Java with the TLA+ tools for TLA+ models, and Lean 4 for proofs.</p>
+<h2 id="get-started">Get started<a class="anchor" href="#get-started" aria-label="Link to this section">#</a></h2>
+<p>Two steps:</p>
+<ol>
+<li>Run <a href="../../skills/setup-ramenstack/SKILL.md"><code>/ramenstack:setup-ramenstack</code></a>, pick a reasoning budget, and choose which models you want.</li>
+<li>Use <a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> whenever you're doing anything that requires rigor.</li>
+</ol>
+<p>New here? The <a href="guide-readme.html">Ramenstack guide</a> walks you through a first real task, from setup and prompting through verification and overnight runs. Stuck, or unsure which skill fits? Ask <a href="../../skills/ramen-help/SKILL.md"><code>/ramenstack:ramen-help</code></a>.</p>
+<p>That's it. The other skills are situational, and the mode skill uses them for you as needed. Out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to Opus at xhigh, and no role runs above xhigh. Outside a review panel, Fable runs only when you name it or after two Opus runs of the same brief fail. The default panel is Fable, Opus and Sonnet. <a href="../../skills/setup-ramenstack/SKILL.md"><code>/ramenstack:setup-ramenstack</code></a> changes any of it.</p>
+<h2 id="usage">Usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
+<p>Use <a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> at the start of a task. It reads your request, picks from a set of playbooks, and runs the other skills as the steps need them.</p>
+<p>Type <code>/ramenstack:ramen-mode</code> first and your task after it, in one message.</p>
+<h3 id="just-use-ramenstackramen-mode">Just use <a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a><a class="anchor" href="#just-use-ramenstackramen-mode" aria-label="Link to this section">#</a></h3>
+<p>This skill is the main shortcut for rigorous engineering work. It comes with twenty-two playbooks:</p>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">Code</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code>/ramenstack:ramen-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
+first, then fix and verify.</code></pre></div>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">Code</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code>/ramenstack:ramen-mode i&#x27;m going to bed. land the stack even if ci flakes. i want everything merged by
+morning.</code></pre></div>
+<p>&lt;details&gt;
+&lt;summary&gt;The twenty-two playbooks&lt;/summary&gt;</p>
+<div class="table"><table>
+<thead><tr><th>Playbook</th><th>For</th></tr></thead>
+<tbody>
+<tr><td><a href="../../skills/ramen-mode/playbooks/investigation.md">investigation</a></td><td>A read-only question. How does x work, why was y built this way, are we sure.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/bug-fix.md">bug fix</a></td><td>Reproduce a defect, root-cause it, and fix with runtime evidence.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/perf-issue.md">perf</a></td><td>Trace a measured slowness and improve it against a baseline.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/hillclimb.md">hillclimb</a></td><td>Sustained, scientific improvement of one metric against a target, looping hypotheses with before/after measurement and one commit per accepted win.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/runtime-forensics.md">runtime forensics</a></td><td>Diagnose a live symptom (leak, idle-cpu spin, glitch) from instrumentation.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/trace-forensics.md">trace forensics</a></td><td>Diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot).</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/feature.md">feature</a></td><td>New or changed behavior, built from a named data shape.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/refactoring.md">refactoring</a></td><td>A behavior-preserving change to structure or shape.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/prototype.md">prototype</a></td><td>A throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/visual-parity.md">visual parity</a></td><td>Pixel-exact UI equivalence between two implementations.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/authoring-a-skill.md">authoring a skill</a></td><td>Writing or editing a SKILL.md.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/eval.md">eval</a></td><td>Test how a skill or prompt change affects agent behavior, blinded.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/babysit.md">babysit</a></td><td>Drive a PR or a stack to merge-ready: conflicts, review threads, CI.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/shipping.md">shipping</a></td><td>Independently verify a green stack, then land the contiguous verified run bottom-up through GitHub by default or origin when available.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/autonomous-run.md">autonomous run</a></td><td>Drive a long task to completion without stopping.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/autopilot-full.md">autopilot-full</a></td><td>Run independent PRs to merged with one owner per PR. A swarm verifies each code-ready head, and every later change to the patch gets a fresh check.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/autopilot-stack.md">autopilot-stack</a></td><td>Autopilot-full without the merge. Build and verify PRs for the operator to review and land, stacking a PR only on a PR it builds on.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/session-pickup.md">session pickup</a></td><td>Resume or take over a prior agent's in-flight work.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/pause-safely.md">pause safely</a></td><td>Suspend in-flight work cleanly so it can be resumed later.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/multi-phase-plan.md">multi-phase plan</a></td><td>Work that spans phases or stacked PRs.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/worktree-cleanup.md">worktree cleanup</a></td><td>Reclaim disk by pruning merged or abandoned worktrees and stale iOS simulators, safety-gated.</td></tr>
+<tr><td><a href="../../skills/ramen-mode/playbooks/opening-a-pr.md">opening a PR</a></td><td>Open a ready PR from small ordered commits with a conventional commits title and a briefing-style body. Invoked at the end of every other playbook.</td></tr>
+</tbody>
+</table></div>
+<p>&lt;/details&gt;</p>
+<p>When invoked it:</p>
+<ol>
+<li>Matches your task to a <a href="../../skills/ramen-mode/playbooks">playbook</a> and opens a task list whose first items are its steps, copied in verbatim.</li>
+<li>Routes to the other skills as the steps fire.</li>
+<li>Writes unslopped replies framed for the consumer and the maintainer.</li>
+</ol>
+<p>The full rules and playbooks live in <a href="../../skills/ramen-mode/SKILL.md"><code>skills/ramen-mode/SKILL.md</code></a>.</p>
+<p><a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> stays on across turns. Once you type it, the skill stays loaded for the rest of the session. A new session, or <code>/clear</code>, starts without it.</p>
+<p><a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> works well with Claude Code's <code>/loop</code> and <code>/goal</code> commands. An agent can work for many hours without sacrificing rigor.</p>
+<h2 id="skills">Skills<a class="anchor" href="#skills" aria-label="Link to this section">#</a></h2>
+<p><a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> runs most of these for you when a step needs them (<code>why</code>, <code>architect</code>, <code>arena</code>, <code>swarm</code>, <code>interrogate</code>, <code>unslop</code>, <code>no-comments</code>, <code>technical-writing</code>, <code>tdd</code>, and the principles). The table below is for when you want one directly:</p>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">Code</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code>/ramenstack:how do we cancel runs? do we have an n+1 when we look up every run to cancel?</code></pre></div>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">Code</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code>/ramenstack:interrogate review this pr.</code></pre></div>
+<p>&lt;details&gt;
+&lt;summary&gt;All skills&lt;/summary&gt;</p>
+<div class="table"><table>
+<thead><tr><th>Skill</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><td><a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a></td><td>Default entry point for any non-trivial task.</td></tr>
+<tr><td><a href="../../skills/ramen-help/SKILL.md"><code>/ramenstack:ramen-help</code></a></td><td>You're new to Ramenstack, or unsure which skill, playbook, or principle fits. Finds out what you're trying to do, answers that part, and hands you a prompt to type. Runs only when you type <code>/ramenstack:ramen-help</code>.</td></tr>
+<tr><td><a href="../../skills/in-your-own-words/SKILL.md"><code>/ramenstack:in-your-own-words</code></a></td><td>You want the agent to play back your goal and the problem before it starts. Runs only when you type <code>/ramenstack:in-your-own-words</code>.</td></tr>
+<tr><td><a href="../../skills/sharpen/SKILL.md"><code>/ramenstack:sharpen</code></a></td><td>You want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. Hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. Doesn't do the task. Runs only when you type <code>/ramenstack:sharpen</code>.</td></tr>
+<tr><td><a href="../../skills/reframe/SKILL.md"><code>/ramenstack:reframe</code></a></td><td>You can't name what you're building, so you can't ask an agent for it clearly. Starts from your files and your own words. If they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. Then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. Borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. Runs only when you type <code>/ramenstack:reframe</code>.</td></tr>
+<tr><td><a href="../../skills/how/SKILL.md"><code>/ramenstack:how</code></a></td><td>You want a walkthrough of how a subsystem works.</td></tr>
+<tr><td><a href="../../skills/why/SKILL.md"><code>/ramenstack:why</code></a></td><td>You want to know why something was built this way. Answers from the record, not the code: the commits and PR discussions that introduced it and each later change, and other sources when that trail is thin. Cites what the authors wrote, marks its own inferences, and says what the record does not answer.</td></tr>
+<tr><td><a href="../../skills/recall/SKILL.md"><code>/ramenstack:recall</code></a></td><td>You're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief.</td></tr>
+<tr><td><a href="../../skills/ketchup/SKILL.md"><code>/ramenstack:ketchup</code></a></td><td>You want what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone, even when that makes the reply long.</td></tr>
+<tr><td><a href="../../skills/ketchup-video/SKILL.md"><code>/ramenstack:ketchup-video</code></a></td><td>You want the <code>/ramenstack:ketchup</code> catch-up as a short subtitled video of slides, with the calls waiting on you as text under it.</td></tr>
+<tr><td><a href="../../skills/blast-radius/SKILL.md"><code>/ramenstack:blast-radius</code></a></td><td>You have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted.</td></tr>
+<tr><td><a href="../../skills/architect/SKILL.md"><code>/ramenstack:architect</code></a></td><td>You're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first.</td></tr>
+<tr><td><a href="../../skills/arena/SKILL.md"><code>/ramenstack:arena</code></a></td><td>You want N parallel attempts at the same thing, then to grab the best parts of each.</td></tr>
+<tr><td><a href="../../skills/swarm/SKILL.md"><code>/ramenstack:swarm</code></a></td><td>You want N parallel workers across different slices or races, then one aggregated report.</td></tr>
+<tr><td><a href="../../skills/interrogate/SKILL.md"><code>/ramenstack:interrogate</code></a></td><td>You have a diff and want different models to try to break it, keeping only findings a run proves.</td></tr>
+<tr><td><a href="../../skills/automate-me/SKILL.md"><code>/ramenstack:automate-me</code></a></td><td>You want your own <code>-mode</code> skill, drafted from how you've actually worked.</td></tr>
+<tr><td><a href="../../skills/make-bot-ui/SKILL.md"><code>/ramenstack:make-bot-ui</code></a></td><td>You want a page or dashboard whose buttons wake a cloud scheduled task over its API trigger, including the token handoff and Tailscale.</td></tr>
+<tr><td><a href="../../skills/setup-ramenstack/SKILL.md"><code>/ramenstack:setup-ramenstack</code></a></td><td>You want to pick which models Ramenstack uses per role. Detects your models and writes a config rule.</td></tr>
+<tr><td><a href="../../skills/reflect/SKILL.md"><code>/ramenstack:reflect</code></a></td><td>A long task landed and you want the recipe captured as a skill edit.</td></tr>
+<tr><td><a href="../../skills/correct/SKILL.md"><code>/ramenstack:correct</code></a></td><td>You keep correcting agents for the same mistakes. Mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and CI, then tests, with docs last), and keeps a table pairing each rule with what enforces it.</td></tr>
+<tr><td><a href="../../skills/no-prose/SKILL.md"><code>/ramenstack:no-prose</code></a></td><td>You want to cut agent-facing markdown bloat. Inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation.</td></tr>
+<tr><td><a href="../../skills/teach/SKILL.md"><code>/ramenstack:teach</code></a></td><td>You want to actually understand a change or subsystem, not just have it summarized. Runs how + why and weaves one plain explanation, built up diagram by diagram.</td></tr>
+<tr><td><a href="../../skills/tdd/SKILL.md"><code>/ramenstack:tdd</code></a></td><td>You're fixing a bug and there's a cheap local test path. Write the failing test first, then the fix.</td></tr>
+<tr><td><a href="../../skills/benchmark-checklist/SKILL.md"><code>/ramenstack:benchmark-checklist</code></a></td><td>You ran a benchmark or measured a speedup or regression. Vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it.</td></tr>
+<tr><td><a href="../../skills/no-comments/SKILL.md"><code>/ramenstack:no-comments</code></a></td><td>Strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints.</td></tr>
+<tr><td><a href="../../skills/deslop/SKILL.md"><code>/ramenstack:deslop</code></a></td><td>You're about to commit. Removes AI slop from the diff: needless comments, abnormal defensive checks, casts to <code>any</code>, deep nesting.</td></tr>
+<tr><td><a href="../../skills/control-cli/SKILL.md"><code>/ramenstack:control-cli</code></a></td><td>You need to drive, inspect, or profile an interactive CLI or TUI with a repeatable local harness.</td></tr>
+<tr><td><a href="../../skills/control-ui/SKILL.md"><code>/ramenstack:control-ui</code></a></td><td>You need to drive and inspect a web, IDE, or Electron UI through local browser automation, with screenshots as evidence.</td></tr>
+<tr><td><a href="../../skills/typescript-best-practices/SKILL.md"><code>/ramenstack:typescript-best-practices</code></a></td><td>You're reading or editing TypeScript. Grounds the type-system-discipline principle in syntax.</td></tr>
+<tr><td><a href="../../skills/figure-it-out/SKILL.md"><code>/ramenstack:figure-it-out</code></a></td><td>No bundled playbook fits. Designs a rigorous, auditable playbook for the task.</td></tr>
+<tr><td><a href="../../skills/show-me-your-work/SKILL.md"><code>/ramenstack:show-me-your-work</code></a></td><td>You want a reviewable decision trail. Logs decisions to a TSV you can commit.</td></tr>
+<tr><td><a href="../../skills/create-verification-skill/SKILL.md"><code>/ramenstack:create-verification-skill</code></a></td><td>Your project has no scripted way to prove app behavior. Generates a project-local verify skill with a feature map, for any language or platform.</td></tr>
+<tr><td><a href="../../skills/maintain-verification-skill/SKILL.md"><code>/ramenstack:maintain-verification-skill</code></a></td><td>Your verify skill's feature map has drifted from the app. Source wave + one live pass, at most one PR of proven corrections.</td></tr>
+<tr><td><a href="../../skills/create-formal-verification-skill/SKILL.md"><code>/ramenstack:create-formal-verification-skill</code></a></td><td>Tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. Verifies one property with the tool that fits and generates a project-local skill to recheck it on every change.</td></tr>
+<tr><td><a href="../../skills/maintain-formal-verification-skill/SKILL.md"><code>/ramenstack:maintain-formal-verification-skill</code></a></td><td>Code your formal verification covers has changed since it was last checked. Updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code.</td></tr>
+<tr><td><a href="../../skills/statechart/SKILL.md"><code>/ramenstack:statechart</code></a></td><td>Someone who owns the behavior or proof needs to see it, not read a spec. Checks a TLA+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one.</td></tr>
+<tr><td><a href="../../skills/unslop/SKILL.md"><code>/ramenstack:unslop</code></a></td><td>You're cleaning up writing. Removes AI tells.</td></tr>
+<tr><td><a href="../../skills/bro/SKILL.md"><code>/ramenstack:bro</code></a></td><td>You want the last message restated in plain human language, no jargon.</td></tr>
+<tr><td><a href="../../skills/technical-writing/SKILL.md"><code>/ramenstack:technical-writing</code></a></td><td>Layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, READMEs, PR descriptions, commit messages.</td></tr>
+</tbody>
+</table></div>
+<p>&lt;/details&gt;</p>
+<h3 id="examples">Examples<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h3>
+<p>Most tasks start with <a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a>, which routes to a playbook. The other skills fire as the steps need them. A few are worth reaching for directly.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;All the examples&lt;/summary&gt;</p>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">Code</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code>bug fix:           /ramenstack:ramen-mode this pr has a subtle bug where the scroll drifts every 750ms even
+                   when idle. repro first, then fix and verify.
+perf:              /ramenstack:ramen-mode a big list takes a second or two to load even though we virtualize.
+                   run a cpu trace and tell me why.
+feature:           /ramenstack:ramen-mode build a small feature behind a feature flag. verify it really works.
+prototype:         /ramenstack:ramen-mode build two prototypes of the markdown renderer so we can compare.
+                   spawn an agent for each.
+multi-phase:       /ramenstack:ramen-mode open source these skills as a plugin. nothing internal leaks, work
+                   in a temp dir, show me the dependency graph first.
+overnight run:     /ramenstack:ramen-mode i&#x27;m going to bed. land the stack even if ci flakes. i want
+                   everything merged by morning.
+babysit:           /ramenstack:ramen-mode check on pr 123. anything outstanding?
+visual parity:     /ramenstack:ramen-mode the row spacing is too tall when this flag is on. the second image
+                   is correct. repro and fix until it matches.
+figure it out:     /ramenstack:ramen-mode i&#x27;m stepping away. migrate every caller from the synchronous store
+                   to the new async one, keeping behavior identical. i want to trust it was done
+                   right when i&#x27;m back.
+how:               /ramenstack:how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+why:               /ramenstack:why is this feature flag not on yet?
+architect:         /ramenstack:architect design this instrumentation to be high signal with no false
+                   positives, before any code.
+arena:             /ramenstack:arena take my prompt to the arena verbatim. i want to compare their proposals
+                   with yours.
+swarm:             /ramenstack:swarm check every package under packages/ against its check.sh. one worker per
+                   package. one report.
+interrogate:       /ramenstack:interrogate review this pr.
+tdd:               /ramenstack:tdd implement
+unslop:            can we unslop and tighten the new changes?
+reflect:           /ramenstack:reflect that took too long. capture what we learned so the next run doesn&#x27;t
+                   repeat it.
+correct:           /ramenstack:correct
+no-prose:          /ramenstack:no-prose
+show-me-your-work: /ramenstack:show-me-your-work keep a decision trail i can review when i&#x27;m back.
+automate-me:       /ramenstack:automate-me
+help:              /ramenstack:ramen-help which skill should i use to review this branch?</code></pre></div>
+<p>&lt;/details&gt;</p>
+<h2 id="the-ramen-agent-and-comment-sicko-subagents">The <code>ramen-agent</code> and Comment Sicko subagents<a class="anchor" href="#the-ramen-agent-and-comment-sicko-subagents" aria-label="Link to this section">#</a></h2>
+<p><a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> runs in the chat that receives it. That chat owns the playbook, the task list, and every subagent spawn.</p>
+<p>Ramenstack also ships <a href="../../agents/ramen-agent.md"><code>subagent_type: &quot;ramenstack:ramen-agent&quot;</code></a> as the wrapper for delegates spawned during a run. It reads <code>ramen-mode</code> in full, including its inline principles index, before doing any work. Substituting <code>general-purpose</code> skips that read and drifts. Do not spawn <code>ramen-agent</code> to run the playbook itself.</p>
+<p><a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> and <a href="../../agents/ramen-agent.md"><code>subagent_type: &quot;ramenstack:ramen-agent&quot;</code></a> route through the same wrapper.</p>
+<p>Ramenstack also ships <a href="../../agents/comment-sicko.md">Comment Sicko</a>, a comment reviewer available as <code>subagent_type: &quot;ramenstack:comment-sicko&quot;</code>. Usually invoke it through <a href="../../skills/no-comments/SKILL.md"><code>/ramenstack:no-comments</code></a>, not directly.</p>
+<h2 id="principles">Principles<a class="anchor" href="#principles" aria-label="Link to this section">#</a></h2>
+<p>Twenty-four short skills, one principle each. <code>ramen-mode</code> indexes them inline and reads that index at task start. The standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;All twenty-four principles&lt;/summary&gt;</p>
+<div class="table"><table>
+<thead><tr><th>Principle</th><th>Group</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td><a href="../../skills/principle-laziness-protocol/SKILL.md">laziness-protocol</a></td><td>Core</td><td>Bias toward deletion and the smallest change that solves the problem.</td></tr>
+<tr><td><a href="../../skills/principle-foundational-thinking/SKILL.md">foundational-thinking</a></td><td>Core</td><td>Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.</td></tr>
+<tr><td><a href="../../skills/principle-redesign-from-first-principles/SKILL.md">redesign-from-first-principles</a></td><td>Core</td><td>Redesign as if the requirement had been a foundational assumption from day one, instead of bolting it on.</td></tr>
+<tr><td><a href="../../skills/principle-attack-the-premise/SKILL.md">attack-the-premise</a></td><td>Core</td><td>Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.</td></tr>
+<tr><td><a href="../../skills/principle-subtract-before-you-add/SKILL.md">subtract-before-you-add</a></td><td>Core</td><td>Remove dead weight, redundant validators, and stub references first, then build on the simpler base.</td></tr>
+<tr><td><a href="../../skills/principle-minimize-reader-load/SKILL.md">minimize-reader-load</a></td><td>Core</td><td>Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.</td></tr>
+<tr><td><a href="../../skills/principle-outcome-oriented-execution/SKILL.md">outcome-oriented-execution</a></td><td>Core</td><td>Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.</td></tr>
+<tr><td><a href="../../skills/principle-experience-first/SKILL.md">experience-first</a></td><td>Core</td><td>Choose user delight over implementation convenience; ship fewer polished features over more rough ones.</td></tr>
+<tr><td><a href="../../skills/principle-exhaust-the-design-space/SKILL.md">exhaust-the-design-space</a></td><td>Core</td><td>Build 2-3 competing prototypes and compare side by side before committing.</td></tr>
+<tr><td><a href="../../skills/principle-build-the-lever/SKILL.md">build-the-lever</a></td><td>Core</td><td>Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.</td></tr>
+<tr><td><a href="../../skills/principle-model-the-domain/SKILL.md">model-the-domain</a></td><td>Architecture</td><td>Encode the domain in a structure instead of scattered conditionals.</td></tr>
+<tr><td><a href="../../skills/principle-boundary-discipline/SKILL.md">boundary-discipline</a></td><td>Architecture</td><td>Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.</td></tr>
+<tr><td><a href="../../skills/principle-type-system-discipline/SKILL.md">type-system-discipline</a></td><td>Architecture</td><td>Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.</td></tr>
+<tr><td><a href="../../skills/principle-make-operations-idempotent/SKILL.md">make-operations-idempotent</a></td><td>Architecture</td><td>Converge to the same end state regardless of partial prior runs.</td></tr>
+<tr><td><a href="../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md">migrate-callers-then-delete-legacy-apis</a></td><td>Architecture</td><td>Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.</td></tr>
+<tr><td><a href="../../skills/principle-separate-before-serializing-shared-state/SKILL.md">separate-before-serializing-shared-state</a></td><td>Architecture</td><td>Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.</td></tr>
+<tr><td><a href="../../skills/principle-prove-it-works/SKILL.md">prove-it-works</a></td><td>Verification</td><td>Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'.</td></tr>
+<tr><td><a href="../../skills/principle-fix-root-causes/SKILL.md">fix-root-causes</a></td><td>Verification</td><td>Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.</td></tr>
+<tr><td><a href="../../skills/principle-sequence-verifiable-units/SKILL.md">sequence-verifiable-units</a></td><td>Verification</td><td>Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.</td></tr>
+<tr><td><a href="../../skills/principle-test-behavior-not-implementation/SKILL.md">test-behavior-not-implementation</a></td><td>Verification</td><td>Apply when you write, change, or keep a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.</td></tr>
+<tr><td><a href="../../skills/principle-explain-the-number/SKILL.md">explain-the-number</a></td><td>Verification</td><td>Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.</td></tr>
+<tr><td><a href="../../skills/principle-guard-the-context-window/SKILL.md">guard-the-context-window</a></td><td>Delegation</td><td>Route bulk to subagents; keep summaries in the main thread, not raw payloads.</td></tr>
+<tr><td><a href="../../skills/principle-never-block-on-the-human/SKILL.md">never-block-on-the-human</a></td><td>Delegation</td><td>Proceed, present the result, let the human course-correct after the fact; reserve confirmation for irreversible actions.</td></tr>
+<tr><td><a href="../../skills/principle-encode-lessons-in-structure/SKILL.md">encode-lessons-in-structure</a></td><td>Meta</td><td>Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.</td></tr>
+</tbody>
+</table></div>
+<p>&lt;/details&gt;</p>
+<h2 id="what-differs-from-pstack">What differs from pstack<a class="anchor" href="#what-differs-from-pstack" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Every skill is <code>/ramenstack:&lt;name&gt;</code>. <code>poteto-mode</code>, <code>poteto-help</code>, <code>poteto-agent</code> and <code>setup-pstack</code> are <code>ramen-mode</code>, <code>ramen-help</code>, <code>ramen-agent</code> and <code>setup-ramenstack</code>.</li>
+<li>A role's model is a Claude Code model and effort, such as <code>opus xhigh</code>. Claude Code runs only Claude models, so a review panel is three different Claude models, and a check that pstack gives to another vendor's model goes to another Claude model.</li>
+<li><code>deslop</code>, <code>control-cli</code> and <code>control-ui</code>, which pstack borrows from Cursor's <code>cursor-team-kit</code> plugin, ship inside Ramenstack.</li>
+<li>A worker that pstack runs as a Cursor cloud agent runs as a subagent in its own git worktree.</li>
+<li><code>/ramenstack:make-bot-ui</code> wakes a Claude Code cloud scheduled task through its API trigger. That part follows the Claude Code documentation and has not been run end to end.</li>
+<li>The PR watcher and the worktree audit run without Bun or ripgrep installed.</li>
+<li>Not ported: the benny automation pack, which needs Cursor Automations and a Slack trigger, and the guide's illustrations.</li>
+</ul>
+<p><a href="porting.html">How the port works</a> has the full list.</p>
+<h2 id="not-in-ramenstack">Not in Ramenstack<a class="anchor" href="#not-in-ramenstack" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>/loop</code>, <code>/goal</code> and <code>/schedule</code> are Claude Code built-ins. Inside <code>ramen-mode</code>, PR-status requests go to the <a href="../../skills/ramen-mode/playbooks/babysit.md">Babysit playbook</a>.</li>
+<li>The Authoring a skill playbook uses the <code>skill-creator</code> skill when your session has it. It is an optional plugin from Anthropic's marketplace.</li>
+</ul>
+<h2 id="why-are-there-no-planning-skills">Why are there no planning skills?<a class="anchor" href="#why-are-there-no-planning-skills" aria-label="Link to this section">#</a></h2>
+<p>Claude Code already has a plan mode, and it works alongside Ramenstack. Ramenstack keeps pstack's position that the best spec is code. If you do want a plan, <a href="../../skills/ramen-mode/SKILL.md"><code>/ramenstack:ramen-mode</code></a> covers it, but it's not a default.</p>
+<h2 id="make-it-yours">Make it yours<a class="anchor" href="#make-it-yours" aria-label="Link to this section">#</a></h2>
+<p><code>ramen-mode</code> encodes one engineer's style. You may not want exactly that.</p>
+<p>Type <a href="../../skills/automate-me/SKILL.md"><code>/ramenstack:automate-me</code></a>. It mines your recent transcripts, drafts a <code>&lt;your-name&gt;-mode</code> skill from how you've actually worked, and routes through Ramenstack underneath. You keep Ramenstack as the base and end up with your own routing skill alongside <code>ramen-mode</code>.</p>
+<p>Models are configurable too. Type <a href="../../skills/setup-ramenstack/SKILL.md"><code>/ramenstack:setup-ramenstack</code></a>. It detects the models you have access to and writes a small rule file, which Claude Code loads into every new session, mapping each role (code, judgment, the review panels) to a model. Every skill reads it and falls back to sensible defaults when the rule is absent, so you override only what you want.</p>
+<h2 id="development">Development<a class="anchor" href="#development" aria-label="Link to this section">#</a></h2>
+<div class="code al-code"><div class="al-code__head"><span class="al-eyebrow">bash</span><button type="button" class="al-code__copy" hidden>Copy command</button></div><pre><code class="language-bash">scripts/test.sh</code></pre></div>
+<p>That runs the port check, Claude Code's plugin validator, and the test suites of the bundled scripts. <code>node scripts/check-port.mjs</code> alone proves that every upstream file is ported, copied byte-for-byte or deliberately dropped, and that no Cursor-only name is left. <a href="porting.html">How the port works</a> covers syncing with a newer pstack.</p>
+<h2 id="credits-and-license">Credits and license<a class="anchor" href="#credits-and-license" aria-label="Link to this section">#</a></h2>
+<p>pstack is the work of Lauren Tan. <code>deslop</code>, <code>control-cli</code> and <code>control-ui</code> come from Cursor's <code>cursor-team-kit</code>. Both are MIT licensed, and their license texts are in <a href="../../licenses"><code>licenses/</code></a>. Ramenstack is MIT licensed too. See <a href="../../LICENSE">LICENSE</a> and <a href="notice.html">NOTICE.md</a>.</p>
+</article>
+<footer class="dh-footer"><div class="al-end"><span class="al-end__block"></span><span class="al-end__bar"></span>
+<span class="al-end__note">Generated from README.md. Edit the Markdown, then rebuild the docs.</span></div></footer>
+</main>
+<aside class="dh-outline" aria-label="On this page"><div class="al-toc"><div class="al-toc__group"><p class="al-eyebrow">On this page</p><a class="toc-2" href="#install">Install</a><a class="toc-2" href="#get-started">Get started</a><a class="toc-2" href="#usage">Usage</a><a class="toc-3" href="#just-use-ramenstackramen-mode">Just use /ramenstack:ramen-mode</a><a class="toc-2" href="#skills">Skills</a><a class="toc-3" href="#examples">Examples</a><a class="toc-2" href="#the-ramen-agent-and-comment-sicko-subagents">The ramen-agent and Comment Sicko subagents</a><a class="toc-2" href="#principles">Principles</a><a class="toc-2" href="#what-differs-from-pstack">What differs from pstack</a><a class="toc-2" href="#not-in-ramenstack">Not in Ramenstack</a><a class="toc-2" href="#why-are-there-no-planning-skills">Why are there no planning skills?</a><a class="toc-2" href="#make-it-yours">Make it yours</a><a class="toc-2" href="#development">Development</a><a class="toc-2" href="#credits-and-license">Credits and license</a></div></div></aside>
+</div>
+<script>
+document.querySelectorAll(".al-code__copy").forEach(function (button) {
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    var text = button.closest(".code").querySelector("pre").innerText;
+    var done = function () {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy command"; }, 1500);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      done();
+    }
+  });
+});
+</script>
+</body>
+</html>

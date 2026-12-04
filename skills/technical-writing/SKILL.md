@@ -1,10 +1,12 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /ramenstack:technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
 disable-model-invocation: true
 ---
 
 # Technical writing
+
+A skill named here lives at `../<name>/SKILL.md` from this skill's folder, and a principle at `../principle-<name>/SKILL.md`. To run one, read that file in full and follow it. The `Skill` tool refuses them.
 
 Write so a tired engineer understands on the first read.
 
