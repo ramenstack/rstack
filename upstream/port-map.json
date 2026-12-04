@@ -1,0 +1,142 @@
+{
+  "upstream": {
+    "repository": "https://github.com/cursor/plugins",
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "committed": "2026-12-03",
+    "pstack": "0.15.51"
+  },
+  "sources": [
+    "pstack",
+    "cursor-team-kit/LICENSE",
+    "cursor-team-kit/skills/deslop",
+    "cursor-team-kit/skills/control-cli",
+    "cursor-team-kit/skills/control-ui"
+  ],
+  "rules": [
+    {
+      "from": "pstack/.cursor-plugin/",
+      "how": "dropped",
+      "why": "Cursor's manifest. Claude Code reads .claude-plugin/plugin.json."
+    },
+    {
+      "from": "pstack/plugin.json",
+      "to": ".claude-plugin/plugin.json",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/.gitignore",
+      "to": ".gitignore",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/LICENSE",
+      "to": "licenses/pstack-LICENSE",
+      "how": "verbatim"
+    },
+    {
+      "from": "cursor-team-kit/LICENSE",
+      "to": "licenses/cursor-team-kit-LICENSE",
+      "how": "verbatim"
+    },
+    {
+      "from": "pstack/README.md",
+      "to": "README.md",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/agents/poteto-agent.md",
+      "to": "agents/ramen-agent.md",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/agents/",
+      "to": "agents/",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/assets/",
+      "how": "dropped",
+      "why": "pstack's logo is upstream branding."
+    },
+    {
+      "from": "pstack/automations/",
+      "how": "dropped",
+      "why": "The benny pack runs on Cursor Automations and Slack triggers. Upstream leaves it out of its own Claude Code build, and Claude Code has no Slack-message trigger to port it onto."
+    },
+    {
+      "from": "pstack/docs/harness/",
+      "how": "dropped",
+      "why": "Upstream's run-time adapter for Claude Code. This port rewrites each file instead, and docs/PORTING.md holds the mappings."
+    },
+    {
+      "from": "pstack/docs/guide/images/",
+      "how": "dropped",
+      "why": "The illustrations show upstream's command names and Cursor's mascot."
+    },
+    {
+      "from": "pstack/docs/guide/02-poteto-mode.md",
+      "to": "docs/guide/02-ramen-mode.md",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/docs/guide/",
+      "to": "docs/guide/",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/skills/poteto-mode/references/bugbot-triage.md",
+      "to": "skills/ramen-mode/references/review-bot-triage.md",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/skills/poteto-mode/",
+      "to": "skills/ramen-mode/",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/skills/poteto-help/",
+      "to": "skills/ramen-help/",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/skills/setup-pstack/",
+      "to": "skills/setup-ramenstack/",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/skills/statechart/scripts/package.json",
+      "to": "skills/statechart/scripts/package.json",
+      "how": "ported"
+    },
+    {
+      "from": "pstack/skills/statechart/scripts/",
+      "to": "skills/statechart/scripts/",
+      "how": "verbatim"
+    },
+    {
+      "from": "pstack/skills/show-me-your-work/scripts/",
+      "to": "skills/show-me-your-work/scripts/",
+      "how": "verbatim"
+    },
+    {
+      "from": "pstack/skills/show-me-your-work/references/",
+      "to": "skills/show-me-your-work/references/",
+      "how": "verbatim"
+    },
+    {
+      "from": "pstack/skills/",
+      "to": "skills/",
+      "how": "ported"
+    },
+    {
+      "from": "cursor-team-kit/skills/",
+      "to": "skills/",
+      "how": "ported"
+    }
+  ],
+  "added": [
+    ".claude-plugin/marketplace.json",
+    "skills/ramen-mode/scripts/watch-pr/main.ts",
+    "skills/ramen-mode/scripts/package-lock.json"
+  ]
+}

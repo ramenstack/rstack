@@ -1,6 +1,7 @@
 ---
 name: deslop
-description: Remove AI-generated code slop and clean up code style
+description: Remove AI-generated code slop and clean up code style. Use for /ramenstack:deslop.
+disable-model-invocation: true
 ---
 
 # Remove AI code slop

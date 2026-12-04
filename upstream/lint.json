@@ -1,0 +1,211 @@
+{
+  "shipped": [
+    "skills",
+    "agents",
+    "docs/guide",
+    ".claude-plugin",
+    "licenses"
+  ],
+  "scan": [
+    "skills",
+    "agents",
+    "docs/guide",
+    "README.md",
+    ".claude-plugin"
+  ],
+  "docs": [
+    "docs/PORTING.md",
+    "NOTICE.md",
+    "CLAUDE.md"
+  ],
+  "skip": [
+    "skills/statechart/scripts/test/"
+  ],
+  "bareSlash": [
+    {
+      "file": "skills/ramen-help/SKILL.md",
+      "line": "The short form, such as"
+    },
+    {
+      "file": "README.md",
+      "line": "short form"
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "line": "The short form, such as"
+    }
+  ],
+  "skillCount": 63,
+  "modelInvocable": [
+    "setup-ramenstack"
+  ],
+  "descriptionLimit": 1024,
+  "skillFields": [
+    "name",
+    "description",
+    "disable-model-invocation",
+    "paths"
+  ],
+  "agentFields": [
+    "name",
+    "description",
+    "model",
+    "effort",
+    "background"
+  ],
+  "terms": [
+    {
+      "id": "pstack",
+      "re": "(?<![a-z])pstack",
+      "flags": "i",
+      "why": "upstream's name; credit lives in README.md, NOTICE.md and docs/PORTING.md",
+      "allow": [
+        {
+          "file": ".claude-plugin/",
+          "line": "port of (the )?pstack"
+        },
+        {
+          "file": "skills/ramen-help/SKILL.md",
+          "line": "is a Claude Code port of pstack, a Cursor plugin"
+        },
+        {
+          "file": "README.md",
+          "line": "pstack|Lauren Tan|cursor-team-kit|Cursor-only|Cursor Automations|Cursor cloud agent"
+        }
+      ]
+    },
+    {
+      "id": "poteto",
+      "re": "poteto",
+      "flags": "i",
+      "why": "the upstream author's handle",
+      "allow": [
+        {
+          "file": "README.md",
+          "line": "pstack|Lauren Tan|cursor-team-kit|Cursor-only|Cursor Automations|Cursor cloud agent"
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "re": "\\bcursor\\b",
+      "flags": "i",
+      "why": "Cursor-only name",
+      "allow": [
+        {
+          "file": "skills/ramen-mode/scripts/watch-pr/",
+          "line": "endCursor|\\bconst cursor\\b|&& cursor \\? cursor|\"cursor\"|cursor_automation_id|CURSOR_AUTOMATION_ID|cursor is exhausted"
+        },
+        {
+          "file": "skills/ramen-help/SKILL.md",
+          "line": "is a Claude Code port of pstack, a Cursor plugin"
+        },
+        {
+          "file": "README.md",
+          "line": "pstack|Lauren Tan|cursor-team-kit|Cursor-only|Cursor Automations|Cursor cloud agent"
+        }
+      ]
+    },
+    {
+      "id": "task-tool",
+      "re": "`Task`|\\bTask (tool|subagent|call|spawn)",
+      "why": "the subagent tool is Agent"
+    },
+    {
+      "id": "ask-question",
+      "re": "AskQuestion",
+      "why": "the tool is AskUserQuestion"
+    },
+    {
+      "id": "todolist",
+      "re": "\\btodo ?list",
+      "flags": "i",
+      "why": "say task list; Claude Code may have no todo tool"
+    },
+    {
+      "id": "general-purpose",
+      "re": "generalPurpose",
+      "why": "the type is general-purpose"
+    },
+    {
+      "id": "readonly",
+      "re": "readonly: (true|false)|readonly/Ask",
+      "why": "read-only work uses the Explore type"
+    },
+    {
+      "id": "environment",
+      "re": "environment: \"(cloud|local)\"|cloud_base_branch",
+      "why": "isolation is a worktree"
+    },
+    {
+      "id": "background-flag",
+      "re": "run_in_background|is_background",
+      "why": "subagents run in the background by default"
+    },
+    {
+      "id": "file-attachments",
+      "re": "file_attachments",
+      "why": "list paths in the brief"
+    },
+    {
+      "id": "model-slug",
+      "re": "\\bclaude-[a-z]+-\\d|\\b(gpt|grok|gemini)-\\d|\\bgemini\\b|-fast\\b",
+      "flags": "i",
+      "why": "a role value is `<model> <effort>`"
+    },
+    {
+      "id": "inherit-parent",
+      "re": "inherit-parent",
+      "why": "the alias is inherit"
+    },
+    {
+      "id": "rule-file",
+      "re": "\\.mdc\\b|alwaysApply|always-applied",
+      "why": "rules are plain .md files in ~/.claude/rules/"
+    },
+    {
+      "id": "transcripts",
+      "re": "agent-transcripts",
+      "why": "Claude Code transcripts are ~/.claude/projects/<slug>/<session>.jsonl"
+    },
+    {
+      "id": "keys",
+      "re": "option\\+enter|alt\\+enter",
+      "flags": "i",
+      "why": "Cursor keybinding"
+    },
+    {
+      "id": "path-variable",
+      "re": "\\$\\{CLAUDE_(SKILL_DIR|PLUGIN_ROOT|PLUGIN_DATA)\\}",
+      "why": "not substituted in a file an agent reads; use a path relative to the skill folder",
+      "allow": [
+        {
+          "file": "agents/"
+        }
+      ]
+    },
+    {
+      "id": "bugbot",
+      "re": "bugbot",
+      "flags": "i",
+      "why": "say review bot; Bugbot is one of several",
+      "allow": [
+        {
+          "file": "skills/",
+          "line": "Claude Code Review"
+        },
+        {
+          "file": "README.md",
+          "line": "Claude Code Review"
+        },
+        {
+          "file": "docs/guide/",
+          "line": "Claude Code Review"
+        },
+        {
+          "file": "skills/ramen-mode/scripts/watch-pr/"
+        }
+      ]
+    }
+  ]
+}
