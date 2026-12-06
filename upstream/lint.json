@@ -11,6 +11,7 @@
     "agents",
     "docs/guide",
     "README.md",
+    "docs/QUICKSTART.md",
     ".claude-plugin"
   ],
   "docs": [

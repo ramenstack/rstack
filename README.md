@@ -28,7 +28,7 @@ Two steps:
 1. Run [`/ramenstack:setup-ramenstack`](./skills/setup-ramenstack/SKILL.md), pick a reasoning budget, and choose which models you want.
 2. Use [`/ramenstack:ramen-mode`](./skills/ramen-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
-New here? The [Ramenstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. Stuck, or unsure which skill fits? Ask [`/ramenstack:ramen-help`](./skills/ramen-help/SKILL.md).
+New here? The [quick start](./docs/QUICKSTART.md) takes you from install to a first task on one page, and the [Ramenstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. Stuck, or unsure which skill fits? Ask [`/ramenstack:ramen-help`](./skills/ramen-help/SKILL.md).
 
 That's it. The other skills are situational, and the mode skill uses them for you as needed. Out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to Opus at xhigh, and no role runs above xhigh. Outside a review panel, Fable runs only when you name it or after two Opus runs of the same brief fail. The default panel is Fable, Opus and Sonnet. [`/ramenstack:setup-ramenstack`](./skills/setup-ramenstack/SKILL.md) changes any of it.
 
