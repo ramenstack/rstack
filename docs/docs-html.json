@@ -1,7 +1,9 @@
 {
-  "$comment": "Quick start leads the sidebar. Root files share the first rank and README.md always sorts first among them, so README.md and NOTICE.md move to a named Overview group, which ranks after the root files but keeps the same heading.",
+  "$comment": "Quick start leads the sidebar. Root files share the first rank and README.md always sorts first among them, so README.md and NOTICE.md move to a named Overview group, which ranks after the root files but keeps the same heading. Named groups sort by name, so the guide's group is \"User guide\", which sorts after Overview and keeps the page IDs in reading order.",
   "groups": {
     "README.md": "Overview",
-    "NOTICE.md": "Overview"
-  }
+    "NOTICE.md": "Overview",
+    "docs/guide": "User guide"
+  },
+  "theme": "minimal-app-ii"
 }
