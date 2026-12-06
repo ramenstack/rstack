@@ -1,6 +1,6 @@
 # Quick start
 
-Ramenstack adds one mode skill to Claude Code, `/ramenstack:ramen-mode`. You give it a task. It picks a playbook, runs the right skills as each step needs them, and shows you the evidence. This page takes you from install to a first verified task. [The Ramenstack guide](./guide/README.md) goes deeper.
+Ramenstack adds one mode skill to Claude Code, `/ramenstack:ramen-mode`. You give it a task. It picks a playbook, runs the right skills as each step needs them, and shows you the evidence. This page takes you from install to a first verified task. [The Ramenstack guide](./docs/guide/README.md) goes deeper.
 
 ## Before you start
 
@@ -27,7 +27,7 @@ New sessions load the plugin. In a session that was already open, run `/reload-p
 /ramenstack:setup-ramenstack
 ```
 
-[Setup](../skills/setup-ramenstack/SKILL.md) detects the models you can use, asks for a reasoning budget (`large`, `medium` or `small`), and writes `~/.claude/rules/ramenstack-models.md`. Skip it and every role keeps its default: Opus at `xhigh` for code, prose and judgment, and a review panel of Fable, Opus and Sonnet.
+[Setup](./skills/setup-ramenstack/SKILL.md) detects the models you can use, asks for a reasoning budget (`large`, `medium` or `small`), and writes `~/.claude/rules/ramenstack-models.md`. Skip it and every role keeps its default: Opus at `xhigh` for code, prose and judgment, and a review panel of Fable, Opus and Sonnet.
 
 At the end, setup offers to generate a verification skill for your project. If you're new, say yes. An agent that can check its own work keeps going until the check passes.
 
@@ -55,7 +55,7 @@ Once you type it, the skill stays loaded for the rest of the session, so follow-
 | Get a pull request merge-ready | `/ramenstack:ramen-mode get this pr merge-ready: fix ci and answer the review threads.` |
 | Find the right skill | `/ramenstack:ramen-help which skill should i use to review this branch?` |
 
-[`/ramenstack:ramen-help`](../skills/ramen-help/SKILL.md) answers and hands you a prompt to send. It doesn't start the work.
+[`/ramenstack:ramen-help`](./skills/ramen-help/SKILL.md) answers and hands you a prompt to send. It doesn't start the work.
 
 ## Keep the cost in check
 
@@ -75,6 +75,6 @@ To remove Ramenstack, run `claude plugin uninstall ramenstack@ramenstack`.
 
 ## Next
 
-- [The Ramenstack guide](./guide/README.md): ten pages, from setup to overnight runs.
-- [README](../README.md): every playbook, skill and principle.
-- [How the port works](./PORTING.md): every mapping and every deliberate difference from upstream.
+- [The Ramenstack guide](./docs/guide/README.md): ten pages, from setup to overnight runs.
+- [README](./README.md): every playbook, skill and principle.
+- [How the port works](./docs/PORTING.md): every mapping and every deliberate difference from upstream.

@@ -1,0 +1,7 @@
+{
+  "$comment": "Quick start leads the sidebar. Root files share the first rank and README.md always sorts first among them, so README.md and NOTICE.md move to a named Overview group, which ranks after the root files but keeps the same heading.",
+  "groups": {
+    "README.md": "Overview",
+    "NOTICE.md": "Overview"
+  }
+}
